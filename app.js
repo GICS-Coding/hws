@@ -1,9 +1,9 @@
 /**
- * 作业王 v1.6.7 - JavaScript Application Logic
+ * 作业王 v1.6.8 - JavaScript Application Logic
  * 高中作业管理单页应用
  */
 
-var APP_VERSION = '1.6.7';
+var APP_VERSION = '1.6.8';
 
 // ============================================================
 // 工具函数
@@ -1488,14 +1488,19 @@ document.addEventListener('DOMContentLoaded', function () {
         document.getElementById('manage-messy-stew-group').style.display = easterEggVal ? 'block' : 'none';
     }
 
+    function setPaneSuccessView(paneKey, showSuccess) {
+        var formView = document.getElementById(paneKey + '-form-view');
+        var successView = document.getElementById(paneKey + '-success-view');
+        if (formView) formView.hidden = showSuccess;
+        if (successView) successView.hidden = !showSuccess;
+    }
+
     function showAddFormView() {
-        document.getElementById('add-form-view').hidden = false;
-        document.getElementById('add-success-view').hidden = true;
+        setPaneSuccessView('add', false);
     }
 
     function showAddSuccessView() {
-        document.getElementById('add-form-view').hidden = true;
-        document.getElementById('add-success-view').hidden = false;
+        setPaneSuccessView('add', true);
     }
 
     function activateOperationPane(paneKey) {
@@ -1511,8 +1516,10 @@ document.addEventListener('DOMContentLoaded', function () {
         if (paneKey === 'add') {
             showAddFormView();
         } else if (paneKey === 'modify') {
+            setPaneSuccessView('modify', false);
             updateHomeworkItems('modify-subject-select', 'homework-item-select');
         } else if (paneKey === 'delete') {
+            setPaneSuccessView('delete', false);
             updateHomeworkItems('delete-subject-select', 'delete-item-select');
         } else if (paneKey === 'notice') {
             var notice = getStorageItem('notice', '');
@@ -1741,6 +1748,24 @@ document.addEventListener('DOMContentLoaded', function () {
         document.getElementById('homework-input').focus();
     });
 
+    document.getElementById('modify-success-close').addEventListener('click', function () {
+        hideModal('operation-modal');
+    });
+    document.getElementById('modify-success-again').addEventListener('click', function () {
+        setPaneSuccessView('modify', false);
+        updateHomeworkItems('modify-subject-select', 'homework-item-select');
+        document.getElementById('modify-homework-input').focus();
+    });
+
+    document.getElementById('delete-success-close').addEventListener('click', function () {
+        hideModal('operation-modal');
+    });
+    document.getElementById('delete-success-again').addEventListener('click', function () {
+        setPaneSuccessView('delete', false);
+        updateHomeworkItems('delete-subject-select', 'delete-item-select');
+        document.getElementById('delete-item-select').focus();
+    });
+
     // ---------- 修改作业 ----------
     document.getElementById('modify-subject-select').addEventListener('change', function () {
         updateHomeworkItems('modify-subject-select', 'homework-item-select');
@@ -1771,6 +1796,7 @@ document.addEventListener('DOMContentLoaded', function () {
             }
             renderHomework(subject);
             adjustNoticePosition();
+            setPaneSuccessView('modify', true);
         }
     });
 
@@ -1798,6 +1824,7 @@ document.addEventListener('DOMContentLoaded', function () {
             checkCompactView();
             updateTableHeader();
             adjustNoticePosition();
+            setPaneSuccessView('delete', true);
         }
     });
 
@@ -1849,6 +1876,11 @@ document.addEventListener('DOMContentLoaded', function () {
                 document.getElementById('save-select-confirm').click();
             } else if (opModal.style.display === 'flex' &&
                        getVisibleModalList().slice(-1)[0] === opModal) {
+                // 成功提示展示时不响应回车，避免重复提交
+                var activePane = document.querySelector('.operation-pane.is-active');
+                var visibleSuccess = activePane ? activePane.querySelector('.operation-add-success') : null;
+                if (visibleSuccess && !visibleSuccess.hidden) return;
+
                 var activeTab = document.querySelector('.operation-tab.is-active');
                 var paneKey = activeTab ? activeTab.getAttribute('data-panel') : 'add';
                 if (paneKey === 'add') {

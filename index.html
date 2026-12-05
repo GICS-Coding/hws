@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>作业王v1.6.7</title>
+    <title>作业王v1.6.8</title>
     <link rel="icon" href="ico.png" type="image/jpeg">
     <link rel="stylesheet" href="style.css">
     <link rel="stylesheet" href="intro/intro.css">
@@ -11,7 +11,7 @@
 <body>
     <!-- 刷新动画：黑幕 + 书法字，放在 body 最前面避免首帧闪出页面 -->
     <script src="intro/intro.js" data-auto data-logo="intro/assets/tingyuge.png" data-z-index="10000"></script>
-    <div class="header">作业王v1.6.7-大家的最爱</div>
+    <div class="header">作业王v1.6.8-大家的最爱</div>
     <!-- 版本更新提示条 -->
     <div id="update-banner" class="update-banner update-banner-hidden" role="region" aria-label="版本更新提示" aria-live="polite">
         <div class="update-banner-main">
@@ -149,6 +149,7 @@
                     </section>
                     <!-- 修改作业 -->
                     <section class="operation-pane" id="operation-pane-modify" data-pane="modify" role="tabpanel" aria-labelledby="operation-tab-modify">
+                        <div id="modify-form-view">
                         <div class="form-group">
                             <label for="modify-subject-select">选择科目</label>
                             <select id="modify-subject-select">
@@ -177,9 +178,18 @@
                             <button class="cancel-button" id="modify-cancel-button">取消</button>
                             <button class="submit-button" id="submit-modify">确定</button>
                         </div>
+                        </div>
+                        <div class="operation-add-success" id="modify-success-view" hidden>
+                            <p class="operation-add-success-text">恭喜你，又为同学们更新了一条作业！</p>
+                            <div class="operation-add-success-actions">
+                                <button type="button" class="cancel-button" id="modify-success-close">关闭</button>
+                                <button type="button" class="submit-button" id="modify-success-again">继续修改</button>
+                            </div>
+                        </div>
                     </section>
                     <!-- 删除作业 -->
                     <section class="operation-pane" id="operation-pane-delete" data-pane="delete" role="tabpanel" aria-labelledby="operation-tab-delete">
+                        <div id="delete-form-view">
                         <div class="form-group">
                             <label for="delete-subject-select">选择科目</label>
                             <select id="delete-subject-select">
@@ -203,6 +213,14 @@
                         <div class="modal-footer">
                             <button class="cancel-button" id="delete-cancel-button">取消</button>
                             <button class="delete-confirm-button" id="confirm-delete">删除作业</button>
+                        </div>
+                        </div>
+                        <div class="operation-add-success" id="delete-success-view" hidden>
+                            <p class="operation-add-success-text">恭喜你，又为同学们删除了一条作业！</p>
+                            <div class="operation-add-success-actions">
+                                <button type="button" class="cancel-button" id="delete-success-close">关闭</button>
+                                <button type="button" class="submit-button" id="delete-success-again">继续删除</button>
+                            </div>
                         </div>
                     </section>
                     <!-- 修改公告 -->
@@ -389,7 +407,7 @@
                 <button class="close-button" id="about-close" aria-label="关闭关于弹窗">&times;</button>
             </div>
             <div class="form-group about-links-group">
-                <p class="about-section-body about-section-body-first">version: 1.6.7</p>
+                <p class="about-section-body about-section-body-first">version: 1.6.8</p>
                 <p class="about-section-title">开源协议</p>
                 <p class="about-section-body">Apache License 2.0</p>
                 <p class="about-section-note">允许使用、修改与分发，具体条款以项目根目录 LICENSE 文件为准。</p>
@@ -412,6 +430,14 @@
                 </div>
                 <p class="about-section-title">更新日志</p>
                 <div class="about-changelog">
+                    <section class="about-changelog-entry">
+                        <h3 class="about-changelog-version">1.6.8</h3>
+                        <ul class="about-changelog-list">
+                            <li>修改作业完成后显示成功提示，支持「继续修改」</li>
+                            <li>删除作业完成后显示成功提示，支持「继续删除」</li>
+                            <li>成功提示展示时回车不再重复触发操作</li>
+                        </ul>
+                    </section>
                     <section class="about-changelog-entry">
                         <h3 class="about-changelog-version">1.6.7</h3>
                         <ul class="about-changelog-list">
