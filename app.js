@@ -1,9 +1,9 @@
 /**
- * 作业王 v1.6.6 - JavaScript Application Logic
+ * 作业王 v1.6.7 - JavaScript Application Logic
  * 高中作业管理单页应用
  */
 
-var APP_VERSION = '1.6.6';
+var APP_VERSION = '1.6.7';
 
 // ============================================================
 // 工具函数
@@ -1842,8 +1842,8 @@ document.addEventListener('DOMContentLoaded', function () {
             var opModal = document.getElementById('operation-modal');
             var saveSelectModal = document.getElementById('save-select-modal');
 
-            // 公告编辑框内 Enter 应为换行，不做触发
-            if (document.activeElement === document.getElementById('notice-textarea')) return;
+            // 文本域内 Enter 应为换行（公告、作业内容等），不触发主操作
+            if (document.activeElement && document.activeElement.tagName === 'TEXTAREA') return;
 
             if (saveSelectModal.style.display === 'flex') {
                 document.getElementById('save-select-confirm').click();

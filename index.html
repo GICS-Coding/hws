@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>作业王v1.6.6</title>
+    <title>作业王v1.6.7</title>
     <link rel="icon" href="ico.png" type="image/jpeg">
     <link rel="stylesheet" href="style.css">
     <link rel="stylesheet" href="intro/intro.css">
@@ -11,7 +11,7 @@
 <body>
     <!-- 刷新动画：黑幕 + 书法字，放在 body 最前面避免首帧闪出页面 -->
     <script src="intro/intro.js" data-auto data-logo="intro/assets/tingyuge.png" data-z-index="10000"></script>
-    <div class="header">作业王v1.6.6-大家的最爱</div>
+    <div class="header">作业王v1.6.7-大家的最爱</div>
     <!-- 版本更新提示条 -->
     <div id="update-banner" class="update-banner update-banner-hidden" role="region" aria-label="版本更新提示" aria-live="polite">
         <div class="update-banner-main">
@@ -131,7 +131,7 @@
                             </div>
                             <div class="form-group">
                                 <label for="homework-input">作业内容</label>
-                                <input type="text" id="homework-input" placeholder="请输入作业内容">
+                                <textarea id="homework-input" class="homework-textarea" rows="3" placeholder="请输入作业内容"></textarea>
                                 <div class="quick-preset-buttons" id="quick-preset-buttons"></div>
                             </div>
                             <div class="modal-footer">
@@ -171,7 +171,7 @@
                         </div>
                         <div class="form-group">
                             <label for="modify-homework-input">作业内容</label>
-                            <input type="text" id="modify-homework-input" placeholder="请输入修改后的作业内容">
+                            <textarea id="modify-homework-input" class="homework-textarea" rows="3" placeholder="请输入修改后的作业内容"></textarea>
                         </div>
                         <div class="modal-footer">
                             <button class="cancel-button" id="modify-cancel-button">取消</button>
@@ -389,7 +389,7 @@
                 <button class="close-button" id="about-close" aria-label="关闭关于弹窗">&times;</button>
             </div>
             <div class="form-group about-links-group">
-                <p class="about-section-body about-section-body-first">version: 1.6.6</p>
+                <p class="about-section-body about-section-body-first">version: 1.6.7</p>
                 <p class="about-section-title">开源协议</p>
                 <p class="about-section-body">Apache License 2.0</p>
                 <p class="about-section-note">允许使用、修改与分发，具体条款以项目根目录 LICENSE 文件为准。</p>
@@ -412,6 +412,14 @@
                 </div>
                 <p class="about-section-title">更新日志</p>
                 <div class="about-changelog">
+                    <section class="about-changelog-entry">
+                        <h3 class="about-changelog-version">1.6.7</h3>
+                        <ul class="about-changelog-list">
+                            <li>添加作业与修改作业的输入框扩建为三行高度</li>
+                            <li>作业内容过多时上下滚动，不再左右滑动</li>
+                            <li>文本域内回车换行，不再误触提交</li>
+                        </ul>
+                    </section>
                     <section class="about-changelog-entry">
                         <h3 class="about-changelog-version">1.6.6</h3>
                         <ul class="about-changelog-list">

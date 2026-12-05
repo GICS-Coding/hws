@@ -2016,3 +2016,36 @@ body.liquid-glass-disabled .update-banner-details summary {
 #markdown-example-modal {
     z-index: 1500;
 }
+
+/* ===== 添加/修改作业：三行文本域 ===== */
+#operation-modal .form-group textarea.homework-textarea {
+    width: 100%;
+    min-height: 106px;
+    padding: 12px 16px;
+    background: #f5f7fa;
+    border: 1px solid rgba(0, 0, 0, 0.15);
+    border-radius: 16px;
+    color: #333333;
+    font-family: inherit;
+    font-size: 1.1rem;
+    line-height: 1.5;
+    resize: none;
+    overflow-x: hidden;
+    overflow-y: auto;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+    box-shadow: none;
+    box-sizing: border-box;
+}
+
+#operation-modal .form-group textarea.homework-textarea:focus {
+    outline: none;
+    background: #ffffff;
+    border-color: rgba(52, 152, 219, 0.7);
+    box-shadow: 0 0 0 3px rgba(52, 152, 219, 0.15);
+}
+
+body.liquid-glass-disabled #operation-modal .form-group textarea.homework-textarea {
+    background: #f5f7fa;
+    color: #333333;
+}
